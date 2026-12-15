@@ -1,6 +1,6 @@
 # Quiet Water Finder
 
-Finds public land beside ponds, streams, springs and wetlands anywhere in the US, ranked by how unvisited each spot looks. Made for finding places to photograph aquatic insects: dragonflies, damselflies, mayflies, stoneflies, caddisflies and water bugs.
+Find public land beside ponds, streams and springs in the US, ranked for photographing aquatic insects
 
 ## Live
 https://briangooding.github.io/quiet-water-finder/
