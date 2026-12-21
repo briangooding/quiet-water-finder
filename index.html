@@ -249,11 +249,16 @@ async function getJSON(url, opts = {}, timeoutMs = 60000, tries = 3) {
     catch (e) { if (i >= tries || /^4\d\d/.test(e.message)) throw e; await sleep(1500 * i); }
   }
 }
+// the example towns carry their own coordinates, so they work even when the place-name service is down
+const SAMPLES = { "Asheville, NC": { lat: 35.5951, lng: -82.5515 }, "Gainesville, FL": { lat: 29.6516, lng: -82.3248 }, "Bend, OR": { lat: 44.0582, lng: -121.3153 } };
 async function geocode(q) {
   const m = q.match(/^\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)\s*$/);
   if (m) return { lat: +m[1], lng: +m[2], name: q.trim() };
+  if (SAMPLES[q.trim()]) return { ...SAMPLES[q.trim()], name: q.trim() };
   // Photon (OpenStreetMap data), biased to the middle of the US and filtered to US results
-  const j = await getJSON("https://photon.komoot.io/api/?limit=8&lang=en&lat=39.5&lon=-98.35&q=" + encodeURIComponent(q));
+  let j;
+  try { j = await getJSON("https://photon.komoot.io/api/?limit=8&lang=en&lat=39.5&lon=-98.35&q=" + encodeURIComponent(q), {}, 12000, 2); }
+  catch (e) { throw new Error("Place names aren't loading right now. Click the map and tap Search map center, or type coordinates like \"35.595, -82.551\"."); }
   const f = (j.features || []).find((x) => x.properties.countrycode === "US");
   if (!f) throw new Error("Couldn't find \"" + q + "\" in the US. Try a town and state, like \"Ely, MN\".");
   const pr = f.properties;
