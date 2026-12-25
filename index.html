@@ -54,6 +54,10 @@ button:hover { border-color: var(--accent); }
 button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible, .spot:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .filters { display: flex; flex-wrap: wrap; gap: 6px; }
 .filters label { display: inline-flex; gap: 5px; align-items: center; font-size: 0.82rem; background: var(--chip); border-radius: 999px; padding: 3px 10px 3px 7px; cursor: pointer; user-select: none; }
+.safety { display: flex; gap: 10px; align-items: flex-start; font-size: 0.8rem; line-height: 1.4; padding: 8px 10px; border: 1px solid var(--warn); border-radius: 6px; color: var(--fg); background: var(--chip); }
+.safety b { color: var(--warn); }
+.safety[hidden] { display: none; }
+.safety button { flex: none; font-size: 0.78rem; padding: 3px 9px; }
 .status { font: 0.8rem/1.4 var(--mono); color: var(--muted); min-height: 1.4em; }
 .status.err { color: var(--warn); }
 .scroll { flex: 1 0 auto; }
@@ -92,6 +96,10 @@ ol.spots { list-style: none; margin: 0; padding: 0 0 24px; }
   <aside>
     <div class="head">
       <h1>Quiet Water Finder<small>Public land beside ponds, streams, springs and wetlands, ranked by how unvisited they look. For finding aquatic insects to photograph.</small></h1>
+      <div class="safety" id="safety" role="note" hidden>
+        <span><b>Access data is a guide, not a permit.</b> Flags can be wrong, and seasonal closures, private inholdings and unmapped fences are not shown. Check the land manager's rules, tell someone your plan, and carry water.</span>
+        <button type="button" id="safetyOk">Got it</button>
+      </div>
       <form class="row" id="searchForm">
         <input type="text" id="place" placeholder="Town, address or lat, lng" aria-label="Place to search around">
         <button class="primary" type="submit">Search</button>
@@ -115,7 +123,7 @@ ol.spots { list-style: none; margin: 0; padding: 0 0 24px; }
         <label><input type="checkbox" value="river"> Rivers</label>
         <label><input type="checkbox" value="lake"> Big lakes</label>
         <label><input type="checkbox" value="ditch"> Ditches</label>
-        <label><input type="checkbox" id="openOnly" checked> Open access only</label>
+        <label><input type="checkbox" id="openOnly" checked> Open access only (per PAD-US, verify)</label>
       </div>
       <div class="status" id="status" role="status"></div>
     </div>
@@ -142,6 +150,18 @@ ol.spots { list-style: none; margin: 0; padding: 0 0 24px; }
   <div id="map"></div>
 </div>
 
+<script>
+// Safety notice: "Got it" hides it for 30 days.
+(() => {
+  const box = document.getElementById("safety"), KEY = "qwf-safety", DAYS = 30;
+  let at = 0; try { at = Number(localStorage.getItem(KEY)) || 0; } catch (e) {}
+  box.hidden = Date.now() - at < DAYS * 864e5;
+  document.getElementById("safetyOk").addEventListener("click", () => {
+    try { localStorage.setItem(KEY, String(Date.now())); } catch (e) {}
+    box.hidden = true;
+  });
+})();
+</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
 "use strict";
@@ -565,6 +585,7 @@ function select(s, pan) {
       <a href="https://www.google.com/maps/dir/?api=1&destination=${ll}" target="_blank" rel="noopener">Directions</a>
       <a href="https://www.google.com/maps/@${ll},300m/data=!3m1!1e3" target="_blank" rel="noopener">Satellite</a>
       <a href="https://www.inaturalist.org/observations?lat=${s.lat.toFixed(5)}&lng=${s.lng.toFixed(5)}&radius=1&taxon_ids=${BUG_TAXA}" target="_blank" rel="noopener">iNat insects within 1 km</a>    </div>
+    <p class="note"><b>Check before you go.</b> The access flag above comes from PAD-US and can be out of date. Seasonal closures, private inholdings and unmapped fences are not shown, so confirm with the land manager. Tell someone your plan and carry water.</p>
     <p class="note">Photographing is usually fine on open public land. Collecting insects can need a permit, and wildlife refuges and state lands set their own rules.</p>`;
   $("closeDetail").onclick = () => { d.hidden = true; state.selected = null; render(); };
   d.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });

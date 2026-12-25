@@ -8,7 +8,7 @@ https://briangooding.github.io/quiet-water-finder/
 ## What it does
 Each stretch of water that touches public land becomes a spot. The **hidden score** goes up for unnamed water, springs and small ponds, distance from parking, and few iNaturalist records nearby. It goes down for big lakes, spots right by parking, and restricted access.
 
-PAD-US access codes are a guide, not a permit. Check the land manager's rules before you go.
+PAD-US access codes are a guide, not a permit. Check the land manager's rules before you go. A notice at the top of the panel (hidden for 30 days after **Got it**) and a note on every spot say the same: flags can be out of date, closures and fences are not shown, tell someone your plan and carry water.
 
 ## How to use
 Open the Live link, search for a place, and pick a spot from the ranked list.
