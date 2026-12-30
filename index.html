@@ -13,6 +13,7 @@
   --bg: #f2f5f1; --panel: #fbfcfa; --fg: #16231e; --muted: #5a6a62; --line: #d3dcd5;
   --accent: #0a6c88; --accent-ink: #ffffff; --land: #6c8b36; --water: #2677b8;
   --hot: #b8661a; --warn: #a2471f; --chip: #e5ece6;
+  --tag-w: #1b5f96; --tag-l: #4f6a1e; --tag-h: #8f4a0c;
   --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
   --body: "Public Sans", "Segoe UI", system-ui, sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
@@ -23,12 +24,14 @@
     --bg: #0f1714; --panel: #15201c; --fg: #e3ece6; --muted: #93a59b; --line: #2a3a33;
     --accent: #4fb6d3; --accent-ink: #06212a; --land: #9cbc5c; --water: #5aa6e6;
     --hot: #e39a4b; --warn: #f0885c; --chip: #21302a; color-scheme: dark;
+    --tag-w: #5aa6e6; --tag-l: #9cbc5c; --tag-h: #e39a4b;
   }
 }
 :root[data-theme="dark"] {
   --bg: #0f1714; --panel: #15201c; --fg: #e3ece6; --muted: #93a59b; --line: #2a3a33;
   --accent: #4fb6d3; --accent-ink: #06212a; --land: #9cbc5c; --water: #5aa6e6;
   --hot: #e39a4b; --warn: #f0885c; --chip: #21302a; color-scheme: dark;
+  --tag-w: #5aa6e6; --tag-l: #9cbc5c; --tag-h: #e39a4b;
 }
 * { box-sizing: border-box; }
 html, body { height: 100%; margin: 0; }
@@ -74,7 +77,7 @@ ol.spots { list-style: none; margin: 0; padding: 0 0 24px; }
 .meta { font-size: 0.8rem; color: var(--muted); overflow-wrap: anywhere; }
 .tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
 .tag { font: 0.7rem/1.6 var(--mono); padding: 0 6px; border-radius: 4px; background: var(--chip); color: var(--fg); }
-.tag.w { color: var(--water); } .tag.l { color: var(--land); } .tag.h { color: var(--hot); } .tag.x { color: var(--warn); }
+.tag.w { color: var(--tag-w); } .tag.l { color: var(--tag-l); } .tag.h { color: var(--tag-h); } .tag.x { color: var(--warn); }
 .detail { padding: 14px 16px 24px; display: grid; gap: 10px; border-bottom: 1px solid var(--line); }
 .detail h2 { font: 700 1.25rem/1.15 var(--display); margin: 0; text-wrap: balance; }
 .detail dl { display: grid; grid-template-columns: auto 1fr; gap: 3px 12px; margin: 0; font-size: 0.86rem; }
@@ -96,7 +99,7 @@ ol.spots { list-style: none; margin: 0; padding: 0 0 24px; }
   <aside>
     <div class="head">
       <h1>Quiet Water Finder<small>Public land beside ponds, streams, springs and wetlands, ranked by how unvisited they look. For finding aquatic insects to photograph.</small></h1>
-      <div class="safety" id="safety" role="note" hidden>
+      <div class="safety" id="safety" role="note">
         <span><b>Access data is a guide, not a permit.</b> Flags can be wrong, and seasonal closures, private inholdings and unmapped fences are not shown. Check the land manager's rules, tell someone your plan, and carry water.</span>
         <button type="button" id="safetyOk">Got it</button>
       </div>
