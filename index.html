@@ -66,6 +66,12 @@ button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible
 .scroll { flex: 1 0 auto; }
 .intro { padding: 16px max(16px, env(safe-area-inset-left, 0px)); display: grid; gap: 10px; color: var(--muted); font-size: 0.9rem; }
 .intro b { color: var(--fg); }
+.tryrow { display: grid; gap: 6px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.sample { font: inherit; font-size: 0.85rem; padding: 6px 12px; min-height: 36px; border-radius: 999px; border: 1px solid var(--accent); background: var(--panel); color: var(--accent); cursor: pointer; }
+.sample:hover, .sample:focus-visible { background: var(--accent); color: var(--accent-ink); }
+.how summary { cursor: pointer; color: var(--fg); font-weight: 600; padding: 4px 0; }
+.how p { margin: 8px 0 0; }
 .listhead { display: flex; justify-content: space-between; align-items: baseline; padding: 12px 16px 6px; font: 600 0.72rem var(--body); text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); gap: 8px; }
 .listhead select { font-size: 0.8rem; padding: 3px 6px; text-transform: none; letter-spacing: 0; }
 ol.spots { list-style: none; margin: 0; padding: 0 0 24px; }
@@ -132,9 +138,12 @@ ol.spots { list-style: none; margin: 0; padding: 0 0 24px; }
     </div>
     <div class="scroll" id="scroll">
       <div class="intro" id="intro">
-        <p><b>How it works.</b> It pulls public land from the USGS Protected Areas Database (PAD-US), streams, ponds, marshes and springs from the USGS National Hydrography Dataset, parking and trailheads from OpenStreetMap, and aquatic insect sightings from iNaturalist. Every stretch of water that touches public land becomes a spot.</p>
-        <p><b>Hidden score.</b> Higher means less known: unnamed water, far from parking and trailheads, few iNaturalist records nearby, small ponds and seeps where dragonflies, damselflies, mayflies and caddisflies breed.</p>
-        <p>Search a US town or tap <b>Near me</b>. Try <button type="button" class="sample" data-q="Asheville, NC">Asheville, NC</button> <button type="button" class="sample" data-q="Gainesville, FL">Gainesville, FL</button> <button type="button" class="sample" data-q="Bend, OR">Bend, OR</button></p>
+        <p class="tryrow"><b>Try an example</b> <span class="chips"><button type="button" class="sample" data-q="Asheville, NC">Asheville, NC</button> <button type="button" class="sample" data-q="Gainesville, FL">Gainesville, FL</button> <button type="button" class="sample" data-q="Bend, OR">Bend, OR</button> <button type="button" class="sample" data-q="Ely, MN">Ely, MN</button> <button type="button" class="sample" data-q="Viroqua, WI">Viroqua, WI</button></span></p>
+        <p>Or search a US town above, or tap <b>Near me</b>. Each example opens a ranked list in one tap.</p>
+        <details class="how"><summary>How scores work</summary>
+          <p><b>How it works.</b> It pulls public land from the USGS Protected Areas Database (PAD-US), streams, ponds, marshes and springs from the USGS National Hydrography Dataset, parking and trailheads from OpenStreetMap, and aquatic insect sightings from iNaturalist. Every stretch of water that touches public land becomes a spot.</p>
+          <p><b>Hidden score.</b> Higher means less known: unnamed water, far from parking and trailheads, few iNaturalist records nearby, small ponds and seeps where dragonflies, damselflies, mayflies and caddisflies breed.</p>
+        </details>
         <p class="note">PAD-US access codes are a guide, not a permit. Check the land manager's rules before you go, especially for wildlife refuges and military land.</p>
       </div>
       <div id="detail" class="detail" hidden></div>
@@ -273,7 +282,7 @@ async function getJSON(url, opts = {}, timeoutMs = 60000, tries = 3) {
   }
 }
 // the example towns carry their own coordinates, so they work even when the place-name service is down
-const SAMPLES = { "Asheville, NC": { lat: 35.5951, lng: -82.5515 }, "Gainesville, FL": { lat: 29.6516, lng: -82.3248 }, "Bend, OR": { lat: 44.0582, lng: -121.3153 } };
+const SAMPLES = { "Asheville, NC": { lat: 35.5951, lng: -82.5515 }, "Gainesville, FL": { lat: 29.6516, lng: -82.3248 }, "Bend, OR": { lat: 44.0582, lng: -121.3153 }, "Ely, MN": { lat: 47.9032, lng: -91.8668 }, "Viroqua, WI": { lat: 43.5560, lng: -90.8885 } };
 async function geocode(q) {
   const m = q.match(/^\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)\s*$/);
   if (m) return { lat: +m[1], lng: +m[2], name: q.trim() };
